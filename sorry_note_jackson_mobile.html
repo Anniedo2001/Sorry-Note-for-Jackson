@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sorry, Jackson 💌</title>
+  <style>
+    :root{
+      --bg:#fff9fb;
+      --card:#ffffff;
+      --text:#2a2a2a;
+      --accent:#ff4d6d;
+      --accent-2:#ffccd5;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:22px;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";background:var(--bg);color:var(--text);}  
+    .wrap{min-height:100%;display:grid;place-items:center;padding:28px}
+    .card{width:min(680px, 92vw);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .hero{position:relative;height:160px;background:radial-gradient(1200px 300px at -10% 120%, #ffd6e0 10%, #ffe9ee 45%, #fff 80%)}
+    .hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .heart{position:absolute;bottom:-16px;left:var(--x);font-size:var(--size);opacity:.85;animation:float 6s linear infinite;filter:drop-shadow(0 6px 10px rgba(255,77,109,.25))}
+    @keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(-220px) scale(1.1);opacity:0}}
+    .content{padding:22px clamp(18px, 4vw, 28px) 26px}
+    h1{margin:0 0 8px;font-size:clamp(22px, 5vw, 30px)}
+    p.note{margin:8px 0 18px;line-height:1.6;font-size:clamp(16px, 3.5vw, 18px)}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-2);color:#8a0f2b;padding:8px 12px;border-radius:999px;font-size:14px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    button{flex:1 1 160px;border:0;border-radius:14px;padding:14px 16px;font-weight:600;font-size:16px}
+    .primary{background:var(--accent);color:white;}
+    .ghost{background:#f7f7f8}
+    .tiny{display:block;margin-top:12px;color:#777;font-size:13px}
+    .footer{padding:14px 20px;color:#8a8a8a;font-size:12px;text-align:center}
+
+    dialog{border:0;border-radius:18px;box-shadow:var(--shadow);padding:22px 20px;max-width:min(520px, 92vw)}
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .dialog-title{font-size:20px;margin:0 0 8px}
+    .dialog-msg{margin:0 0 18px;line-height:1.6}
+    .row{display:flex;gap:10px;justify-content:flex-end}
+    .link{background:transparent;border:0;color:var(--accent);font-weight:700}
+
+    .hug-area{margin-top:10px;border:2px dashed #ffd0da;border-radius:14px;padding:12px;text-align:center;font-size:14px;color:#b5163a}
+    .pulse{animation:pulse 1s ease-in-out infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="title">
+      <div class="hero" aria-hidden="true">
+        <div class="hearts" id="hearts"></div>
+      </div>
+      <div class="content">
+        <span class="badge" aria-label="soft message">
+          <span aria-hidden="true">💌</span> A note from Annie
+        </span>
+        <h1 id="title">Jackson, I am sorry</h1>
+        <p class="note" id="note">Jackson I am sorry. I want happy Jackson. Please feed me attention and shower me with affection again.</p>
+
+        <div class="hug-area" id="hugArea" aria-live="polite">Press & hold for a hug 🤍</div>
+
+        <div class="btns">
+          <button class="primary" id="forgiveBtn" aria-label="Forgive Annie">Forgive 💖</button>
+          <button class="ghost" id="timeBtn" aria-label="Need more time">Not yet…</button>
+        </div>
+        <small class="tiny">Tip: Add to Home Screen to make it feel like a little app.</small>
+      </div>
+      <div class="footer">Made with love by Annie • 2025</div>
+    </main>
+  </div>
+
+  <dialog id="dlg">
+    <h2 class="dialog-title" id="dlgTitle">Thank you 💘</h2>
+    <p class="dialog-msg" id="dlgMsg">Your forgiveness means the world to me. I’ll do better, promise.</p>
+    <div class="row">
+      <button class="link" id="closeDlg">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const hearts = document.getElementById('hearts');
+    function makeHeart(){
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.style.setProperty('--x', Math.random()*100 + '%');
+      el.style.setProperty('--size', (Math.random()*20 + 16) + 'px');
+      el.textContent = Math.random() > .3 ? '❤' : '💖';
+      hearts.appendChild(el);
+      setTimeout(()=> el.remove(), 6000);
+    }
+    for(let i=0;i<16;i++) setTimeout(makeHeart, i*250);
+    setInterval(makeHeart, 1200);
+
+    const dlg = document.getElementById('dlg');
+    const title = document.getElementById('dlgTitle');
+    const msg = document.getElementById('dlgMsg');
+    document.getElementById('forgiveBtn').addEventListener('click', ()=>{
+      title.textContent = 'Thankyou Jackson';
+      msg.textContent = '❤️ Your forgiveness means the world to Annie.';
+      dlg.showModal();
+    });
+    document.getElementById('timeBtn').addEventListener('click', ()=>{
+      title.textContent = 'I hear you 🕊️';
+      msg.textContent = 'It’s okay if you need more time. I’ll be patient and keep showing up being cute.';
+      dlg.showModal();
+    });
+    document.getElementById('closeDlg').addEventListener('click', ()=> dlg.close());
+
+    const hugArea = document.getElementById('hugArea');
+    let pressTimer, hugging=false;
+    const start = () => {
+      if(hugging) return; 
+      pressTimer = setTimeout(()=>{
+        hugging = true;
+        hugArea.textContent = 'Hugging… 🤗 Holding you close.';
+        hugArea.classList.add('pulse');
+        for(let i=0;i<10;i++) setTimeout(makeHeart, i*120);
+        setTimeout(()=>{
+          hugArea.textContent = 'Hug delivered. I\'m here. 🫶';
+          hugArea.classList.remove('pulse');
+          hugging=false;
+        }, 1500);
+      }, 500);
+    };
+    const end = () => clearTimeout(pressTimer);
+    ['mousedown','touchstart'].forEach(e=>hugArea.addEventListener(e, start));
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(e=>hugArea.addEventListener(e, end));
+  </script>
+</body>
+</html>
